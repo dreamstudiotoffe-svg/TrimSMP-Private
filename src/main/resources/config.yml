@@ -1,0 +1,6 @@
+# Trim S&P Private – Paper 1.21.11 / Java 21
+# All 18 vanilla armor trims have independent 1–4 piece progression.
+# Passive effects are refreshed automatically while matching armor is equipped.
+ultimate-cooldown-seconds: 90
+locked-trims: []
+gui-title: "<dark_purple><bold>Trim S&P Private"

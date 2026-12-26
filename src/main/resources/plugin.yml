@@ -1,0 +1,25 @@
+name: TrimSMPPrivate
+version: '1.0.1'
+main: com.trimsmp.privateplugin.TrimSMPPrivate
+api-version: '1.21'
+author: TrimSMP
+description: Trim S&P Private - 18 armor trims, four passive tiers and command ultimates.
+commands:
+  trim:
+    description: Opens Trim S&P Private menu or runs a trim command.
+    usage: /trim [list|active|ultimate [trim]|reload]
+    aliases: [trims, tsmp]
+  trimlock:
+    description: Locks a trim globally.
+    usage: /trimlock <trim>
+  trimunlock:
+    description: Unlocks a trim globally.
+    usage: /trimunlock <trim>
+  trimunlockrandom:
+    description: Unlocks random locked trims.
+    usage: /trimunlockrandom <amount>
+permissions:
+  trimsmp.use:
+    default: true
+  trimsmp.admin:
+    default: op
