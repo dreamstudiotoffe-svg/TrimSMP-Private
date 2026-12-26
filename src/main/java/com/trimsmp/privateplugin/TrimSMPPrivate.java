@@ -216,19 +216,18 @@ public final class TrimSMPPrivate extends JavaPlugin implements Listener, Comman
         for (String id : trimIds) {
             int t=tier(p,id);
             boolean isLocked=locked(id);
-            Material icon = switch(id) {
-                case "coast","tide","flow" -> Material.PRISMARINE_SHARD;
-                case "rib","snout" -> Material.BLAZE_POWDER;
-                case "vex","silence" -> Material.AMETHYST_SHARD;
-                case "ward","host" -> Material.ECHO_SHARD;
-                case "bolt" -> Material.LIGHTNING_ROD;
-                default -> Material.NETHERITE_INGOT;
-            };
-            ItemStack item=new ItemStack(icon);
-            ItemMeta meta=item.getItemMeta();
-            meta.displayName(mm("<aqua><bold>"+pretty(id)+" Trim"));
+            // Use the real vanilla Smithing Template item for this trim.
+            // Bukkit/Paper names these materials <TRIM>_ARMOR_TRIM_SMITHING_TEMPLATE.
+            Material icon = Material.matchMaterial(id.toUpperCase(Locale.ROOT) + "_ARMOR_TRIM_SMITHING_TEMPLATE");
+            if (icon == null) {
+                getLogger().warning("Missing Smithing Template material for trim: " + id);
+                icon = Material.BARRIER; // visible fallback rather than a misleading unrelated item
+            }
+            ItemStack item = new ItemStack(icon);
+            ItemMeta meta = item.getItemMeta();
+            meta.displayName(mm("<aqua><bold>"+pretty(id)+" Armor Trim"));
             List<Component> lore=new ArrayList<>();
-            lore.add(mm("<gray>Smithing Template"));
+            lore.add(mm("<gray>Vanilla Smithing Template"));
             lore.add(mm("<gray>Applies to: <blue>Armor"));
             lore.add(mm("<gray>Ingredients: <blue>Ingots & Crystals"));
             lore.add(mm("<gold><bold>"+rarity(id)+"</bold>"));

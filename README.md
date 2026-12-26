@@ -3,7 +3,7 @@
 Paper 1.21.11 plugin project. Requires Java 21 and Maven 3.9+.
 
 ## Build
-Run `mvn clean package` from this folder. The plugin JAR will be in `target/trim-smp-private-1.0.1.jar`.
+Run `mvn clean package` from this folder. The plugin JAR will be in `target/trim-smp-private-1.0.2.jar`.
 
 ## Install
 Copy the JAR into the server's `plugins/` directory and restart the Paper server.
@@ -27,3 +27,7 @@ Admin permission: `trimsmp.admin`; player permission: `trimsmp.use`.
 The included workflow builds with Java 21 and Maven on every push or manual workflow dispatch. Download the `TrimSMP-Private-Paper-1.21.11` artifact from the completed Actions run.
 
 `src/main/resources/icon.png` is the project's custom brand icon. A Bukkit plugin JAR icon is not automatically shown in the Minecraft server list; that server-list icon is configured separately as `server-icon.png`.
+
+
+## GUI icon correction (1.0.2)
+The trim menu now uses each trim's actual vanilla Smithing Template item as its icon (for example `RIB_ARMOR_TRIM_SMITHING_TEMPLATE` and `FLOW_ARMOR_TRIM_SMITHING_TEMPLATE`) instead of generic Blaze Powder, Netherite Ingots, shards, or other placeholder items. Passive effects, tier calculations, and ultimate command behavior are otherwise left unchanged in this targeted GUI update.
